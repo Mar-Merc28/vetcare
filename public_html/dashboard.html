@@ -1,0 +1,707 @@
+<!DOCTYPE html>
+<html lang="es">
+    <head>
+        <meta charset="UTF-8">
+        <title>Dashboard | Salud Animal</title>
+        <link rel="stylesheet" href="css/estilos.css">
+        <link rel="icon" type="image/jpeg" href="favicon.jpeg">
+
+    </head>
+
+    <body>
+
+        <div class="container">
+
+            <!-- SIDEBAR -->
+            <div class="sidebar">
+                <div class="perfil">
+                    <h2>Salud Animal</h2>
+                    <p>Dr. García</p>
+                </div>
+
+                <ul>
+                    <li class="active">🏠 Dashboard</li>
+                    <li class="menu-item">
+
+                        <div class="menu-header" onclick="toggleMenu(this)">
+                        <span>👤 Clientes</span>
+                        <span class="arrow">▶</span>
+                        </div>
+
+                        <ul class="submenu">
+                            <li onclick="event.stopPropagation(); mostrarSeccion('clientes_altas')">Altas</li>
+                            <li onclick="event.stopPropagation(); mostrarSeccion('clientes_consultas')">Consultas</li>
+                            <li onclick="event.stopPropagation(); mostrarSeccion('clientes_modificaciones')">Modificaciones</li>
+                            <li onclick="event.stopPropagation(); mostrarSeccion('clientes_bajas')">Bajas</li>
+                        </ul>
+
+                    </li>
+
+                    <li class="menu-item">
+
+                       <div class="menu-header" onclick="toggleMenu(this)">
+                        <span>🐾 Pacientes</span>
+                        <span class="arrow">▶</span>
+                        </div>
+
+                        <ul class="submenu">
+                            <li onclick="event.stopPropagation(); mostrarSeccion('pacientes_altas')">Altas</li>
+                            <li onclick="event.stopPropagation(); mostrarSeccion('pacientes_consultas')">Consultas</li>
+                            <li onclick="event.stopPropagation(); mostrarSeccion('pacientes_modificaciones')">Modificaciones</li>
+                            <li onclick="event.stopPropagation(); mostrarSeccion('pacientes_bajas')">Bajas</li>
+                        </ul>
+
+                    </li> <!-- 🔴 ESTE FALTABA -->
+
+                    <li class="menu-item">
+
+                    <div class="menu-header" onclick="toggleMenu(this)">
+                        <span>📄 Historial</span>
+                        <span class="arrow">▶</span>
+                    </div>
+                    
+                    <ul class="submenu">
+                        <li onclick="mostrarSeccion('historial'); limpiarHistorial();">
+                        Ver historial
+                        </li>
+                    </ul>
+
+                    </li>
+
+                    <!-- RECETAS -->
+                    <li onclick="mostrarSeccion('recetas')">💊 Recetas</li>
+
+                   <!-- PAGOS -->         
+                    <li onclick="mostrarSeccion('pagos')">💲 Pagos</li>
+
+                    <!-- VETERINARIOS --> 
+                    <li class="menu-item">
+                    <div class="menu-header" onclick="toggleMenu(this)">
+                        <span>🩺 Veterinarios</span>
+                        <span class="arrow">▶</span>
+                    </div>
+                    <ul class="submenu">
+                         <ul class="submenu">
+                            <li onclick="event.stopPropagation(); mostrarSeccion('vet_altas')">Altas</li>
+                            <li onclick="event.stopPropagation(); mostrarSeccion('vet_consultas')">Consultas</li>
+                            <li onclick="event.stopPropagation(); mostrarSeccion('vet_modificaciones')">Modificaciones</li>
+                            <li onclick="event.stopPropagation(); mostrarSeccion('vet_bajas')">Bajas</li>
+                        </ul>
+    </ul>
+</li>
+                </ul>
+
+                <button class="logout" onclick="cerrarSesion()">Cerrar sesión</button>
+            </div>
+
+
+            <!-- MAIN -->
+            <div class="main">
+
+                <p id="bienvenida"></p>
+
+                <div class="top">
+                    <h1 class="titulo-dashboard">Salud Animal</h1>
+                </div>
+
+
+
+    
+        <div class="cards">
+
+    <div class="card-box" onclick="mostrarListaClientes()">
+        👤
+        <h2 id="totalClientes">0</h2>
+        <p>Clientes registrados</p>
+    </div>
+
+    <div class="card-box" onclick="mostrarListaPacientes()">
+        🐾
+        <h2 id="totalMascotas">0</h2>
+        <p>Mascotas activas</p>
+    </div>
+
+    <div class="card-box" onclick="mostrarPanelCitas()">
+        📅
+        <h2 id="totalCitas">0</h2>
+        <p>Citas</p>
+    </div>
+
+    <div class="card-box" onclick="toggleConsultas()">
+        📄
+        <p>Consultas</p>
+    </div>
+
+</div>
+
+
+
+
+<div id="panelCitas" class="panel oculto">
+
+    <h3>🏥 Visitas Locales</h3>
+<table class="tabla-citas">
+    <thead>
+        <tr>
+            <th>ID Cita</th>
+            <th>ID Mascota</th>
+            <th>ID Cliente</th>
+            <th>Fecha</th>
+            <th>Hora</th>
+            <th>Motivo</th>
+            <th>Domicilio</th>
+            <th>Acción</th>
+        </tr>
+    </thead>
+    <tbody id="tablaLocales"></tbody>
+</table>
+
+    <h3>🚗 Visitas a Domicilio</h3>
+    <table class="tabla-citas">
+    <thead>
+        <tr>
+            <th>ID Cita</th>
+            <th>ID Mascota</th>
+            <th>ID Cliente</th>
+            <th>Fecha</th>
+            <th>Hora</th>
+            <th>Motivo</th>
+            <th>Domicilio</th>
+            <th>Acción</th>
+        </tr>
+    </thead>
+        <tbody id="tablaDomicilios"></tbody>
+    </table>
+
+</div>
+
+<div id="panelConsultas" class="panel oculto">
+
+    <div id="calendarioConsultas">
+        <div id="seccion_programar_consulta" class="seccion">
+
+    <div id="seccion_consultas">
+        <h3>Programar Consulta</h3>
+        <div id="contenedorCalendarios" style="display: flex; gap: 20px;">
+        </div>
+    </div>
+    </div>
+    </div>
+
+    <div id="formCita" class="oculto">
+        <h3>Nueva Cita</h3>
+
+        <label>Tipo</label>
+        <select id="tipo">
+            <option value="">Seleccionar</option>
+            <option value="local">Local</option>
+            <option value="domicilio">Domicilio</option>
+        </select>
+
+        <label>ID Cliente</label>
+        <input type="text" id="idCliente">
+
+        <label>Nombre Cliente</label>
+        <input type="text" id="nombreCliente">
+
+        <label>ID Mascota</label>
+        <input type="text" id="idMascota">
+
+        <label>Nombre Mascota</label>
+        <input type="text" id="nombreMascota">
+
+        <label>Hora</label>
+        <input type="text" id="hora">
+
+        <label>Motivo</label>
+        <input type="text" id="motivo">
+
+        <label id="labelDireccion" class="oculto">Dirección</label>
+        <input type="text" id="direccionCita" class="oculto">
+
+        <button onclick="guardarCita()">Guardar</button>
+    </div>
+
+</div>
+
+                <!-- SECCIONES CRUD -->
+                <!-- CLIENTES -->
+                <div id="clientes_altas" class="seccion oculto">
+                    <h2>Alta de Clientes</h2>
+
+                    <div class="form-group">
+                        <label>ID Cliente</label>
+                        <input type="text" id="idCliente" disabled placeholder="Se genera automáticamente">
+                    </div>
+
+                    <div class="form-group">
+                        <label>Nombre</label>
+                        <input type="text" id="nombre">
+                    </div>
+
+                    <div class="form-group">
+                        <label>Teléfono</label>
+                        <input type="text" id="telefono" maxlength="12" 
+                               oninput="formatearTelefono(this)">
+                    </div>
+
+                    <div class="form-group">
+                        <label>Dirección</label>
+                        <input type="text" id="direccion">
+                    </div>
+
+                    <button onclick="altaCliente()">Guardar</button>
+                </div>
+
+
+                <div id="clientes_consultas" class="seccion oculto">
+                    <h2>Consultar Cliente</h2>
+
+                    <input type="text" id="buscarCliente" placeholder="ID o Nombre">
+                    <button onclick="consultarCliente()">Buscar</button>
+
+                    <div id="resultadoCliente"></div>
+                </div>
+
+
+                <div id="clientes_bajas" class="seccion oculto">
+                    <h2>Eliminar Cliente</h2>
+
+                    <input type="text" id="idEliminarCliente" placeholder="ID Cliente">
+                    <button onclick="buscarEliminarCliente()">Buscar</button>
+
+                    <div id="infoEliminarCliente"></div>
+                </div>
+
+
+             <div id="clientes_modificaciones" class="seccion oculto">
+    <h3>Modificar Datos de Cliente</h3>
+    
+    <div class="buscador-id" style="margin-bottom: 20px;">
+        <label>Introduce el ID del Cliente a modificar:</label>
+        <input type="number" id="buscarClienteMod" placeholder="Ej. 5">
+        <button onclick="buscarClienteModificar()">🔍 Buscar Cliente</button>
+    </div>
+
+    <hr>
+
+    <div class="formulario-edicion" style="margin-top: 20px;">
+        <p>
+            <label><b>ID Cliente (No editable):</b></label><br>
+            <input type="text" id="modIdCliente" readonly style="background-color: #f4f4f4; color: #7f8c8d;">
+        </p>
+        <p>
+            <label>Nombre Completo:</label><br>
+            <input type="text" id="modNombre" placeholder="Nombre del cliente">
+        </p>
+        <p>
+            <label>Teléfono:</label><br>
+            <input type="text" id="modTelefono" placeholder="10 dígitos" oninput="validarTelefono(this)">
+        </p>
+        <p>
+            <label>Dirección:</label><br>
+            <input type="text" id="modDireccion" placeholder="Dirección completa">
+        </p>
+        
+        <button onclick="guardarModificacionCliente()" style="background-color: #2ecc71; color: white; padding: 10px 15px; border: none; cursor: pointer; border-radius: 4px;">
+            💾 Guardar Cambios
+        </button>
+        
+        <span id="msgModificacion" style="margin-left: 15px; font-weight: bold;"></span>
+    </div>
+</div>
+
+
+
+                <!-- PACIENTES -->
+                <div id="pacientes_altas" class="seccion oculto">
+                    <h2>Alta de Mascotas</h2>
+
+                    <label>ID Cliente</label>
+                    <input type="text" id="idDueno">
+
+                    <label>Nombre del Cliente</label>
+                    <input type="text" id="nombreDueno" onblur="validarRelacionDueno()" placeholder="Nombre del dueño...">
+
+                    <label>Nombre Mascota</label>
+                    <input type="text" id="nombrePaciente">
+
+                    <label>Especie</label>
+                    <input type="text" id="especie">
+
+                    <label>Raza</label>
+                    <input type="text" id="raza">
+
+                    <label>Edad</label>
+                    <input type="number" id="edad">
+
+                    <select id="edadTipo">
+                    <option value="años" ${data.mascota.edad_tipo === "años" ? "selected" : ""}>años</option>
+                    <option value="meses" ${data.mascota.edad_tipo === "meses" ? "selected" : ""}>meses</option>
+                    </select>
+
+                    <select id="sexo">
+                    <option value="Macho" ${data.mascota.sexo === "Macho" ? "selected" : ""}>Macho</option>
+                    <option value="Hembra" ${data.mascota.sexo === "Hembra" ? "selected" : ""}>Hembra</option>
+                    </select>
+
+                    <label>Peso</label>
+                    <input type="number" id="peso" placeholder="Ej: 5.9" required>
+
+                   <button onclick="guardarPaciente()">Guardar</button>
+
+                </div>
+
+                <div id="pacientes_consultas" class="seccion oculto">
+                    <h3>Consulta de Pacientes</h3>
+                    
+                    <div class="buscador">
+                        <input type="text" id="buscarPacienteInput" placeholder="ID o Nombre de la mascota...">
+                        <button onclick="buscarPacientes()">🔍 Buscar</button>
+                    </div>
+
+                    <table border="1" style="margin-top:20px; width: 100%;">
+                        <thead>
+                        <tr>
+                            <th>ID Mascota</th>
+                            <th>ID Cliente</th>
+                            <th>Nombre</th>
+                            <th>Especie</th>
+                            <th>Raza</th>
+                            <th>Edad</th>
+                            <th>Peso</th>
+                            <th>Sexo</th>
+
+                        </tr>
+                    </thead>
+                        <tbody id="tablaResultadosPacientes">
+                            </tbody>
+                    </table>
+                </div>
+
+
+
+                <div id="pacientes_modificaciones" class="seccion oculto">
+                  <h3>Modificar Paciente</h3>
+                    <input type="number" id="modIdMascota" placeholder="ID Mascota">
+                    <button onclick="cargarPacienteParaModificar()">🔍 Buscar</button>
+
+                    <div id="formularioModificacion">
+                        <label for="modPacNombre">Nombre del paciente:</label>
+                        <input type="text" id="modPacNombre" placeholder="Nombre">
+                        <label for="modPacEspecie">Especie:</label>
+                        <input type="text" id="modEspecie" placeholder="Especie">
+                        <label for="modPacRaza">Raza:</label>
+                        <input type="text" id="modRaza" placeholder="Raza">
+                        <label for="modPacEdad">Edad:</label>
+                        <input type="number" id="modEdad" placeholder="Edad (número)">
+                        <select id="modEdadTipo">
+                            <option value="Meses">Meses</option>
+                            <option value="Años">Años</option>
+                             <option value="Dias">Días</option>
+                        </select>
+                        <select id="modSexo">
+                            <option value="Macho">Macho</option>
+                            <option value="Hembra">Hembra</option>
+                        </select>
+                        <label for="modPacPeso">Peso:</label>
+                        <input type="number" id="modPeso" placeholder="Peso (kg)">
+                        
+                        <button onclick="guardarModificacion()">💾 Guardar Cambios</button>
+                    </div>
+                        </div>
+
+
+                <div id="pacientes_bajas" class="seccion oculto">
+                    <h2>Eliminar Paciente</h2>
+
+                    <label for="delIdMascota">ID del paciente:</label>
+    <input type="number" id="delIdMascota">
+    <button onclick="buscarParaEliminar()">🔍 Buscar Datos</button>
+
+    <div id="fichaPaciente" style="display:none; border: 1px solid #ccc; padding: 10px; margin-top: 10px;">
+        <p><strong>Nombre:</strong> <span id="verNombre"></span></p>
+        <p><strong>Especie:</strong> <span id="verEspecie"></span></p>
+        <p><strong>Raza:</strong> <span id="verRaza"></span></p>
+        <p><strong>Edad:</strong> <span id="verEdad"></span></p>
+        <p><strong>Peso:</strong> <span id="verPeso"></span></p>
+        <p><strong>Sexo:</strong> <span id="verSexo"></span></p>
+        
+        <button onclick="eliminarPaciente()" style="background-color: #ff4d4d; color: white;">
+            🗑️ Confirmar Eliminación Definitiva
+        </button>
+                </div>
+ </div>
+
+                <!-- PAGOS -->
+                <div id="pagos" class="seccion oculto">
+                    <div class="pagos-wrapper">
+                        <div class="pagos-form">
+
+                            <h2>💲 Sistema de Pagos</h2>
+
+                            <div class="form-group">
+                                <label>Veterinario</label>
+                                <select id="selectVeterinario"></select>
+                            </div>
+
+                            <div class="form-group">
+                                <label>Consulta</label>
+                                <input type="text" id="precioConsulta" oninput="totalCalculado = false">
+                            </div>
+
+                            <div class="form-group">
+                                <label>Medicamentos</label>
+                                <input type="text" id="precioMedicamentos" oninput="totalCalculado = false">
+                            </div>
+
+                            <div class="form-group">
+                                <label>Servicios adicionales</label>
+                                <input type="text" id="precioExtras" oninput="totalCalculado = false">
+                            </div>
+
+                            <select id="metodoPago">
+                            <option value="efectivo">Efectivo</option>
+                            <option value="tarjeta">Tarjeta</option>
+                            </select>
+
+                            <button onclick="calcularTotal()">Calcular total</button>
+                            <h3 id="resultadoPago">Total: $0</h3>
+                            <button onclick="guardarPago()">Generar ticket</button>
+                        </div>
+
+                        <!-- TICKET A LADO -->
+                        <div class="ticket-box">
+                            <pre id="ticketResultado"></pre>
+                        </div>
+
+                    </div>
+                </div>
+
+
+
+                <!-- VETERINARIOS -->   
+               <div id="vet_altas" class="seccion oculto">
+                <h2>Registro de Veterinarios</h2>
+                <div class="form-group">
+                    <label>Nombre:</label> <input type="text" id="nombreVet">
+                    <label>Especialidad:</label> <input type="text" id="especialidadVet">
+                    <label>Teléfono:</label> <input type="text" id="telefonoVet">
+                    <label>Cédula Profesional:</label> <input type="text" id="cedulaVet">
+                </div>
+                <button onclick="guardarVeterinario()">Guardar Veterinario</button>
+                <div id="msgVeterinario"></div>
+            </div>
+
+                    <div id="vet_consultas" class="seccion oculto">
+                    <h2>Consultar Veterinario</h2>
+
+                    <input type="text" id="inputBuscarVet" placeholder="Nombre del veterinario">
+                    <button type="button" onclick="consultarVeterinario()">🔍 Buscar</button>
+
+                    <div id="resultadoVeterinario"></div>
+                </div>    
+            
+
+            
+             <div id="vet_modificaciones" class="seccion oculto">
+            <h3>Modificar Datos de Veterinario</h3>
+            
+            <div class="buscador-id" style="margin-bottom: 20px;">
+                <label>Introduce el ID del Veterinario a modificar:</label>
+                <input type="number" id="buscarVeterinarioMod" placeholder="Ej. 5">
+                <button onclick="editarVeterinario()">🔍 Buscar Veterinario</button>
+            </div>
+
+            <hr>
+
+            <div class="formulario-edicion" style="margin-top: 20px;">
+                <p>
+                    <label><b>ID Veterinario (No editable):</b></label><br>
+                    <input type="text" id="modIdVeterinario" readonly style="background-color: #f4f4f4; color: #7f8c8d;">
+                </p>
+                <p id="msgModificacion"></p>
+                <p>
+                    <label>Nombre Completo:</label><br>
+                    <input type="text" id="modNombreVet" placeholder="Nombre del veterinario">
+                </p>
+                <p>
+                    <label>Especialidad:</label><br>
+                    <input type="text" id="modEspecialidad" placeholder="Especialidad">
+                </p>
+                <p>
+                    <label>Teléfono:</label><br>
+                    <input type="text" id="modTelVet" placeholder="10 dígitos" oninput="validarTelefono(this)">
+                </p>
+                <p>
+                    <label>Cédula:</label><br>
+                    <input type="text" id="modCedula" placeholder="Cedula">
+                </p>
+                
+                <button onclick="guardarModificacionVeterinario()" style="background-color: #2ecc71; color: white; padding: 10px 15px; border: none; cursor: pointer; border-radius: 4px;">
+                    💾 Guardar Cambios
+                </button>
+                
+                <span id="msgModificacion" style="margin-left: 15px; font-weight: bold;"></span>
+            </div>
+        </div>
+
+
+         <div id="vet_bajas" class="seccion oculto">
+                    <h2>Eliminar Veterinario</h2>
+
+                    <label for="delIdVeterinario">ID del veterinario:</label>
+                <input type="number" id="delIdVeterinario">
+                <button onclick="buscarVeterinarioParaEliminar()">🔍 Buscar Datos</button>
+
+                <div id="fichaVeterinario" style="display:none; border: 1px solid #ccc; padding: 10px; margin-top: 10px;">
+                    <p><strong>Nombre:</strong> <span id="verNombreVet"></span></p>
+                    <p><strong>Especialidad:</strong> <span id="verEspecialidad"></span></p>
+                    <p><strong>Teléfono:</strong> <span id="verTelefono"></span></p>
+                    <p><strong>Cédula:</strong> <span id="verCedula"></span></p>
+
+                    <button onclick="eliminarVeterinario(document.getElementById('delIdVeterinario').value)">
+                        🗑️ Confirmar Eliminación Definitiva
+                    </button>
+                    <button onclick="reactivarVeterinario(document.getElementById('delIdVeterinario').value)" style="background-color: #2ecc71; color: white; margin-left: 10px;">
+                        🔄 Reactivar veterinario
+                    </button>
+                            </div>
+            </div>
+
+                    <!-- HISTORIAL -->
+                    <div id="historial" class="seccion oculto">
+
+                    <h2>Historial de consultas</h2>
+                    <h3>Buscar mascota</h3>
+
+                    <input type="text" id="buscarMascota" placeholder="ID o nombre" oninput="buscarMascotas()">
+                    <button onclick="mostrarMascotasInactivas()" style="background-color: #d32f2f; color: white; margin-left: 10px;">❌ Ver mascotas inactivas</button>
+
+                    <table class="tabla-citas">
+                    <thead>
+                    <tr>
+                        <th>ID</th>
+                        <th>Mascota</th>
+                        <th>Cliente</th>
+                        <th>Última consulta</th>
+                        <th>Acción</th>
+                    </tr>
+                    </thead>
+                        <tbody id="tablaHistorial"></tbody>
+                    </table>
+
+                    </div>
+
+                    <div id="expediente" class="seccion oculto">
+
+                    <h2>Expediente clínico</h2>
+
+                    <div id="datosGenerales"></div>
+
+                    <h3>Consultas</h3>
+                    <div id="listaConsultas"></div>
+
+                    <div style="margin-bottom: 30px;"></div>
+                        <h3>Historial de diagnósticos</h3>
+                        <div id="listaDiagnosticos"></div>
+                        <h3>Tratamientos</h3>
+                        <div id="listaTratamientos"></div>
+
+                    <h3>Vacunas</h3>
+                    <input type="text" id="nombreVacuna" placeholder="Nombre vacuna">
+                    <input type="date" id="fechaVacuna">
+                    <button onclick="guardarVacuna()">Agregar vacuna</button>
+                    <h3>Vacunas registradas</h3>
+                    <div id="listaVacunas"></div>
+
+                    </div>
+
+                <!-- RECETAS -->   
+                <div id="recetas" class="seccion oculto">
+
+                    <h2>📄 Generar receta</h2>
+
+                    <!-- ✅ FORMULARIO -->
+                    <div class="form-group">
+                    <label>ID Cliente</label>
+                    <input type="text" id="recetaCliente">
+                    </div>
+
+                <div class="form-group">
+                    <label>ID Mascota</label>
+                    <input type="text" id="recetaMascota">
+                </div>
+
+                <div class="form-group">
+                    <label>Indicaciones</label>
+                    <input type="text" id="recetaTratamiento">
+
+                    <label>Medicamento</label>
+                    <input type="text" id="medicamento">
+
+                    <label>Dosis</label>
+                    <input type="text" id="dosis">
+
+                    <label>Duración</label>
+                    <input type="text" id="duracion">
+                </div>
+
+                    <div class="form-group">
+                        <label>Veterinario</label>
+                        <input type="text" id="recetaVet">
+                    </div>
+
+                    <div class="form-group">
+                        <label>Temperatura</label>
+                        <input type="number" id="recetaTemperatura" step="0.1" placeholder="36.8">
+                    </div>
+
+                    <div class="form-group">
+                        <label>Sexo (opcional)</label>
+                        <select id="recetaSexo">
+                            <option value="">Usar sexo registrado</option>
+                            <option value="Macho">Macho</option>
+                            <option value="Hembra">Hembra</option>
+                        </select>
+                    </div>
+
+                    <!-- ✅ BOTONES -->
+                    <button onclick="guardarReceta()">💾 Guardar receta</button>
+                    <button onclick="generarPDF()">Generar PDF</button>
+
+                    <!-- ✅ PLANTILLA (oculta o abajo) -->
+                    <div id="plantillaReceta" style="width:600px; padding:20px; background:white; margin-top:20px;">
+
+                        <h2 style="text-align:center;">CLÍNICA SALUD ANIMAL</h2>
+
+                        <p><b>Fecha:</b> <span id="pdfFecha"></span></p>
+
+                        <p><b>Cliente:</b> <span id="pdfCliente"></span></p>
+
+                        <p><b>Mascota:</b> <span id="pdfMascota"></span></p>
+
+                        <p><b>Tratamiento:</b></p><p id="pdfTratamiento"></p>
+
+                        <br><br>
+
+                        <p><b>Veterinario:</b> <span id="pdfVet"></span></p>
+
+                        <br><br>
+
+                        <p>________________________</p>
+                        <p>Firma y sello</p>
+
+                    </div>
+
+                </div>
+
+            </div>
+
+            <script 
+                src="https://cdnjs.cloudflare.com/ajax/libs/jspdf/2.5.1/jspdf.umd.min.js">
+            </script>
+
+            <script src="js/script.js"></script>
+    </body>
+</html>

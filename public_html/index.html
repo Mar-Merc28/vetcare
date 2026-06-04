@@ -1,0 +1,69 @@
+<head>
+    <meta charset="UTF-8">
+    <title>Iniciar sesión | Salud Animal</title>
+    <link rel="stylesheet" href="css/estilos.css">
+    
+    <link rel="icon" type="image/jpeg" href="favicon.jpeg">
+</head>
+<body>
+
+<div class="card">
+
+ <!-- HEADER -->
+ <div class="header">
+  <div class="icon">🐱</div>
+  <div class="logo">
+   <h1>Salud Animal</h1>
+   <p>Veterinaria</p>
+  </div>
+  <div class="icon">🐶</div>
+ </div>
+
+ <!-- NAV -->
+ <div class="steps">
+  <span class="active" onclick="mostrarLogin()">🔐 Login</span>
+  <span onclick="mostrarRegistro()">📝 Registro</span>
+ </div>
+
+ <!-- ================= LOGIN ================= -->
+ <div class="form" id="loginForm">
+
+  <h2>Bienvenido 👋</h2>
+  <p>Ingresa tus datos para continuar</p>
+
+  <label>USUARIO</label>
+  <input type="text" id="usuario" placeholder="usuario">
+
+  <label>CONTRASEÑA</label>
+  <input type="password" id="password" placeholder="******">
+
+  <p id="error" style="color:red;"></p>
+  <p id="intentos">Intentos disponibles: 3</p>
+  <p id="bloqueo" style="color:orange;"></p>
+
+  <button onclick="entrar()">Entrar</button>
+
+ </div>
+
+ <!-- ================= REGISTRO ================= -->
+ <div class="form oculto" id="registroForm">
+
+  <h2>Crear cuenta 📝</h2>
+
+  <label>Usuario</label>
+  <input type="text" id="nuevoUsuario" placeholder="usuario">
+
+  <label>Contraseña</label>
+  <input type="password" id="nuevoPassword" placeholder="******">
+
+  <button onclick="registrarUsuario()">Registrarse</button>
+
+  <p id="msgRegistro"></p>
+
+ </div>
+
+</div>
+
+<script src="js/script.js"></script>
+</body>
+</html>
